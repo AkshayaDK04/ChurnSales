@@ -1,0 +1,15 @@
+[
+  {"customerId": "CUST1025", "name": "Alice Johnson", "churnProbability": 0.92},
+  {"customerId": "CUST1101", "name": "Robert Brown", "churnProbability": 0.88},
+  {"customerId": "CUST1018", "name": "Emily Davis", "churnProbability": 0.85},
+  {"customerId": "CUST1008", "name": "Michael Miller", "churnProbability": 0.79},
+  {"customerId": "CUST1015", "name": "Jessica Wilson", "churnProbability": 0.76},
+  {"customerId": "CUST1029", "name": "David Moore", "churnProbability": 0.71},
+  {"customerId": "CUST1004", "name": "Sarah Taylor", "churnProbability": 0.68},
+  {"customerId": "CUST1020", "name": "James Anderson", "churnProbability": 0.65},
+  {"customerId": "CUST1002", "name": "Linda Thomas", "churnProbability": 0.61},
+  {"customerId": "CUST1011", "name": "John Jackson", "churnProbability": 0.58},
+  {"customerId": "CUST1006", "name": "Patricia White", "churnProbability": 0.45},
+  {"customerId": "CUST1014", "name": "Jennifer Harris", "churnProbability": 0.32},
+  {"customerId": "CUST1001", "name": "William Martin", "churnProbability": 0.11}
+]

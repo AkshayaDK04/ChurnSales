@@ -1,0 +1,14 @@
+[
+  {"date": "2025-10-01", "predictedSales": 2200},
+  {"date": "2025-10-08", "predictedSales": 2450},
+  {"date": "2025-10-15", "predictedSales": 2300},
+  {"date": "2025-10-22", "predictedSales": 2600},
+  {"date": "2025-10-29", "predictedSales": 2800},
+  {"date": "2025-11-05", "predictedSales": 3100},
+  {"date": "2025-11-12", "predictedSales": 2900},
+  {"date": "2025-11-19", "predictedSales": 3250},
+  {"date": "2025-11-26", "predictedSales": 3400},
+  {"date": "2025-12-03", "predictedSales": 4000},
+  {"date": "2025-12-10", "predictedSales": 4200},
+  {"date": "2025-12-17", "predictedSales": 4500}
+]
