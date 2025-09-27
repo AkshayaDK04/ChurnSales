@@ -6,51 +6,64 @@ const path = require('path');
 const app = express();
 const PORT = 5000;
 
-// Middleware
-app.use(cors()); // Allow requests from our React app
+app.use(cors());
 
-// --- API ENDPOINTS ---
-
-// 1. Endpoint for Churn Predictions
-app.get('/api/churn-predictions', (req, res) => {
-  const filePath = path.join(__dirname, 'data', 'churn_predictions.json');
+// ===============================================
+// THE MISSING HELPER FUNCTION (ADD THIS PART)
+// ===============================================
+const readDataFile = (fileName, callback) => {
+  const filePath = path.join(__dirname, 'data', fileName);
   fs.readFile(filePath, 'utf8', (err, data) => {
     if (err) {
-      return res.status(500).send('Error reading churn data');
+      return callback(err, null);
     }
-    const predictions = JSON.parse(data);
-    // Sort by probability and return the top 10
-    const top10 = predictions
-      .sort((a, b) => b.churnProbability - a.churnProbability)
-      .slice(0, 10);
+    callback(null, JSON.parse(data));
+  });
+};
+// ===============================================
+
+
+// --- SALES FORECASTING ENDPOINTS ---
+app.get('/api/sales-forecast', (req, res) => {
+  readDataFile('sales_forecast.json', (err, data) => {
+    if (err) return res.status(500).send('Error reading sales forecast');
+    res.json(data);
+  });
+});
+
+app.get('/api/weekly-trend', (req, res) => {
+  readDataFile('historical_weekly_sales.json', (err, data) => {
+    if (err) return res.status(500).send('Error reading weekly trend');
+    res.json(data);
+  });
+});
+
+app.get('/api/top-products', (req, res) => {
+  readDataFile('top_products_forecast.json', (err, data) => {
+    if (err) return res.status(500).send('Error reading product forecast');
+    const top10 = data.sort((a, b) => b.forecastedUnits - a.forecastedUnits).slice(0, 10);
     res.json(top10);
   });
 });
 
-// 2. Endpoint for Sales Forecast
-app.get('/api/sales-forecast', (req, res) => {
-  const filePath = path.join(__dirname, 'data', 'sales_forecast.json');
-  fs.readFile(filePath, 'utf8', (err, data) => {
-    if (err) {
-      return res.status(500).send('Error reading sales data');
-    }
-    res.json(JSON.parse(data));
+
+// --- CHURN & SEGMENTATION ENDPOINTS ---
+app.get('/api/churn-predictions', (req, res) => {
+  readDataFile('churn_predictions.json', (err, data) => {
+    if (err) return res.status(500).send('Error reading churn data');
+    const top10 = data.sort((a, b) => b.churnProbability - a.churnProbability).slice(0, 10);
+    res.json(top10);
   });
 });
 
-// 3. Endpoint for Customer Segments
 app.get('/api/customer-segments', (req, res) => {
-  const filePath = path.join(__dirname, 'data', 'customer_segments.json');
-  fs.readFile(filePath, 'utf8', (err, data) => {
-    if (err) {
-      return res.status(500).send('Error reading segments data');
-    }
-    res.json(JSON.parse(data));
+  readDataFile('customer_segments.json', (err, data) => {
+    if (err) return res.status(500).send('Error reading segments data');
+    res.json(data);
   });
 });
 
 
-// Start the server
 app.listen(PORT, () => {
   console.log(`Backend server is running on http://localhost:${PORT}`);
 });

@@ -1,0 +1,13 @@
+[
+  {"productId": "PROD024", "name": "Headphones", "forecastedUnits": 1250},
+  {"productId": "PROD001", "name": "Hoodie", "forecastedUnits": 1100},
+  {"productId": "PROD018", "name": "Sneakers", "forecastedUnits": 980},
+  {"productId": "PROD035", "name": "Smartwatch", "forecastedUnits": 950},
+  {"productId": "PROD045", "name": "Sofa", "forecastedUnits": 870},
+  {"productId": "PROD007", "name": "Tablet", "forecastedUnits": 820},
+  {"productId": "PROD028", "name": "T-Shirt", "forecastedUnits": 760},
+  {"productId": "PROD039", "name": "Smartphone", "forecastedUnits": 750},
+  {"productId": "PROD034", "name": "Jacket", "forecastedUnits": 680},
+  {"productId": "PROD036", "name": "Vacuum Cleaner", "forecastedUnits": 650},
+  {"productId": "PROD012", "name": "Perfume", "forecastedUnits": 590}
+]
